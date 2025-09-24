@@ -75,7 +75,13 @@ export class AppService {
     const klines = await this.tradesModel
       .find({ closeTime: { $gte: startTimeEpoch } })
       .exec();
-
+    // Alg get from klines minus 1 day (better will be define a trend based on vector calculation)
+    // order by date if get first and last value
+    // CASE 1
+    // if last val is bigger than first simulate sell => for this show diference beetween price
+    // (as in this case user seeled crypto difference wil be potetial save or potential loss)
+    // CASE 2
+    // if first val is bigger than last simulate buy => for this show diference beetween price
     return klines;
   }
 }
