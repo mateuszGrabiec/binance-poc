@@ -93,9 +93,9 @@ export class AppService {
       throw new Error('Unalble to connect with binance');
     }
     if (userPrice < lastOldKline!.low) {
-      return `Value of your asset growed: ${userPrice - valueNow} USDT  for 1 BTC`;
+      return `Value of your asset ${userPrice > valueNow ? 'loss' : 'groved'}: ${valueNow - userPrice} USDT value for 1 BTC`;
     } else {
-      return `If bot didn't sell earn/loss in today will be: ${userPrice - valueNow} USDT  for 1 BTC`;
+      return `If bot didn't sell ${userPrice > valueNow ? 'loss' : 'earn'} in today will be: ${userPrice - valueNow} USDT  for 1 BTC`;
     }
   }
 }
