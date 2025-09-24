@@ -41,7 +41,7 @@ export class AppService {
         response.map(async (kline) => {
           await this.createTrade({
             openTime: kline[0],
-            // TODO refactor to func instead of those ugly dumplication
+            // TODO refactor to func instead of those ugly duplication
             open: parseFloat(kline[1].toString()),
             high: parseFloat(kline[2].toString()),
             low: parseFloat(kline[3].toString()),
@@ -82,7 +82,7 @@ export class AppService {
     // (as in this case user seeled crypto difference wil be potetial save or potential loss)
     // CASE 2
     // if first val is bigger than last simulate buy => for this show diference beetween price
-    const sorted = klines.sort((a, b) => a.closeTime - b.closeTime); // Betterd will be sort
+    const sorted = klines.sort((a, b) => a.closeTime - b.closeTime); // Betterd will be sort on mondo than in code
     const oldKlines = klines.filter(
       (k) => k.closeTime > startTimeEpoch.valueOf() + 3600000 * 24,
     );
