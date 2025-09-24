@@ -1,5 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import 'dotenv/config';
+import { MainClient } from 'binance';
+
+const client = new MainClient({
+  api_key: process.env.BINANCE_API_KEY,
+  api_secret: process.env.BINANCE_SECRET_KEY,
+  testnet: true,
+});
 
 @Injectable()
 export class AppService {
@@ -7,7 +14,18 @@ export class AppService {
     return 'Hello World!' + process.env.DUMMYENV;
   }
 
-  // getLastTrades () {
+  async getLastTrades(): Promise<any> {
+    const trades = [];
+    try {
+      const response = await client.get24hrChangeStatistics({
+        symbol: 'BTCUSDT',
+        type: 'MINI',
+      });
+      console.log('🚀 ~ AppService ~ getLastTrades ~ response:', response);
+    } catch (err) {
+      console.error('Failed fetch trades', err);
+    }
 
-  // }
+    return trades;
+  }
 }
