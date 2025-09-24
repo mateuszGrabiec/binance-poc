@@ -17,9 +17,11 @@ export class AppService {
   async getLastTrades(): Promise<any> {
     const trades = [];
     try {
-      const response = await client.get24hrChangeStatistics({
+      const response = await client.getKlines({
+        startTime: new Date().valueOf() - 3600000 * 24 * 7,
+        endTime: new Date().valueOf(),
         symbol: 'BTCUSDT',
-        type: 'MINI',
+        interval: '1h',
       });
       console.log('🚀 ~ AppService ~ getLastTrades ~ response:', response);
     } catch (err) {
