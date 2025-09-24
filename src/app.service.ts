@@ -3,6 +3,7 @@ import 'dotenv/config';
 import { MainClient } from 'binance';
 import { Trade } from 'database/schemas/trade.interface';
 import { Model } from 'mongoose';
+import { CreateTradeDto } from 'database/schemas/create-trade-dto';
 
 const client = new MainClient({
   api_key: process.env.BINANCE_API_KEY,
@@ -18,7 +19,12 @@ export class AppService {
   ) {}
 
   getHello(): string {
-    return 'Hello World!' + process.env.DUMMYENV;
+    return 'Hello World!';
+  }
+
+  private async createTrade(trade: CreateTradeDto): Promise<Trade> {
+    const createdCat = new this.tradesModel(trade);
+    return createdCat.save();
   }
 
   async getLastTrades(): Promise<any> {
@@ -31,6 +37,26 @@ export class AppService {
         interval: '1h',
       });
       console.log('🚀 ~ AppService ~ getLastTrades ~ response:', response);
+
+      await Promise.all(
+        response.map(async (kline) => {
+          await this.createTrade({
+            openTime: kline[0],
+            // TODO refactor to func instead of those ugly dumplication
+            open: parseFloat(kline[1].toString()),
+            high: parseFloat(kline[2].toString()),
+            low: parseFloat(kline[3].toString()),
+            close: parseFloat(kline[4].toString()),
+            volume: parseFloat(kline[5].toString()),
+            closeTime: kline[6],
+            quoteAssetVolume: parseFloat(kline[7].toString()),
+            numberOfTrades: kline[8],
+            takerBuyBaseAssetVolume: parseFloat(kline[9].toString()),
+            takerBuyQuoteAssetVolume: parseFloat(kline[10].toString()),
+            ignore: parseFloat(kline[11].toString()),
+          });
+        }),
+      );
     } catch (err) {
       console.error('Failed fetch trades', err);
     }
