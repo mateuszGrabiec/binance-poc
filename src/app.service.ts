@@ -65,6 +65,17 @@ export class AppService {
   }
 
   async findAll(): Promise<Trade[]> {
-    return this.tradesModel.find().exec();
+    return this.tradesModel.find();
+  }
+
+  // Endpoint simulating trades
+  async simulateTrade(startTime?: Date): Promise<Trade[]> {
+    const startTimeEpoch =
+      startTime?.valueOf() ?? new Date().valueOf() - 3600000 * 24 * 2; //get by param or data from last 2 days
+    const klines = await this.tradesModel
+      .find({ closeTime: { $gte: startTimeEpoch } })
+      .exec();
+
+    return klines;
   }
 }

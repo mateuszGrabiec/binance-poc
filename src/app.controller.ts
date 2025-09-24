@@ -10,7 +10,7 @@ export class AppController {
     return this.appService.getHello();
   }
 
-  @Get('/trades')
+  @Get('/trades/load')
   lastTrades() {
     return this.appService.getLastTrades();
   }
@@ -18,5 +18,10 @@ export class AppController {
   @Get('/trades/db')
   getTradesFromDb() {
     return this.appService.findAll();
+  }
+
+  @Get('/trades/simulate')
+  simulateTrade() {
+    return this.appService.simulateTrade();
   }
 }
