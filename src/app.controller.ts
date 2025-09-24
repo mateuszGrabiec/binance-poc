@@ -20,6 +20,7 @@ export class AppController {
     return this.appService.findAll();
   }
 
+  // TODO this should have amount & currency if not pick up itself
   @Get('/trades/simulate')
   simulateTrade() {
     return this.appService.simulateTrade();

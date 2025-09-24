@@ -36,7 +36,6 @@ export class AppService {
         symbol: 'BTCUSDT',
         interval: '1h',
       });
-      console.log('🚀 ~ AppService ~ getLastTrades ~ response:', response);
 
       await Promise.all(
         response.map(async (kline) => {
@@ -76,7 +75,6 @@ export class AppService {
     const klines = await this.tradesModel
       .find({ closeTime: { $gte: startTimeEpoch } })
       .exec();
-    console.log('🚀 ~ AppService ~ simulateTrade ~ klines:', klines.length);
     // Alg get from klines minus 1 day (better will be define a trend based on vector calculation)
     // order by date if get first and last value
     // CASE 1
@@ -84,17 +82,20 @@ export class AppService {
     // (as in this case user seeled crypto difference wil be potetial save or potential loss)
     // CASE 2
     // if first val is bigger than last simulate buy => for this show diference beetween price
-
-    const oldKlines = klines
-      .filter((k) => k.closeTime > startTimeEpoch.valueOf() + 3600000 * 24)
-      .sort((a, b) => a.closeTime - b.closeTime);
+    const sorted = klines.sort((a, b) => a.closeTime - b.closeTime); // Betterd will be sort
+    const oldKlines = klines.filter(
+      (k) => k.closeTime > startTimeEpoch.valueOf() + 3600000 * 24,
+    );
     const lastOldKline = oldKlines.pop();
     const userPrice = oldKlines[0].low;
-    //TODO change lines[0].low to value now
+    const valueNow = sorted.pop()?.low;
+    if (!valueNow) {
+      throw new Error('Unalble to connect with binance');
+    }
     if (userPrice < lastOldKline!.low) {
-      return `Value of your asset growed: ${userPrice - klines[0].low}`;
+      return `Value of your asset growed: ${userPrice - valueNow} USDT  for 1 BTC`;
     } else {
-      return `If bot didn't sell earn/loss in today will be: ${userPrice - klines[0].low}`;
+      return `If bot didn't sell earn/loss in today will be: ${userPrice - valueNow} USDT  for 1 BTC`;
     }
   }
 }
