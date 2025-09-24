@@ -30,4 +30,8 @@ export class AppService {
 
     return trades;
   }
+
+  // async findAll(): Promise<Trades[]> {
+  //   return this.catModel.find().exec();
+  // }
 }
