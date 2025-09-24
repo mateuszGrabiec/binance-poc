@@ -57,6 +57,14 @@ $ npm run test:e2e
 $ npm run test:cov
 ```
 
+## How to use
+
+1. Create env based on exaple.env
+2. Run application i.e. `npm run start:dev`
+3. Load trade http://localhost:3000//trades/load
+4. Test is api see historical data http://localhost:3000/trades/db
+5. Simulate trade http://localhost:3000/trades/simulate
+
 ## Deployment
 
 When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
