@@ -69,12 +69,14 @@ export class AppService {
   }
 
   // Endpoint simulating trades
-  async simulateTrade(startTime?: Date): Promise<Trade[]> {
+  async simulateTrade(startTime?: Date): Promise<string> {
+    // possible improve add error if date is bigger than now -2 days if its still be simuulated
     const startTimeEpoch =
       startTime?.valueOf() ?? new Date().valueOf() - 3600000 * 24 * 2; //get by param or data from last 2 days
     const klines = await this.tradesModel
       .find({ closeTime: { $gte: startTimeEpoch } })
       .exec();
+    console.log('🚀 ~ AppService ~ simulateTrade ~ klines:', klines.length);
     // Alg get from klines minus 1 day (better will be define a trend based on vector calculation)
     // order by date if get first and last value
     // CASE 1
@@ -82,6 +84,17 @@ export class AppService {
     // (as in this case user seeled crypto difference wil be potetial save or potential loss)
     // CASE 2
     // if first val is bigger than last simulate buy => for this show diference beetween price
-    return klines;
+
+    const oldKlines = klines
+      .filter((k) => k.closeTime > startTimeEpoch.valueOf() + 3600000 * 24)
+      .sort((a, b) => a.closeTime - b.closeTime);
+    const lastOldKline = oldKlines.pop();
+    const userPrice = oldKlines[0].low;
+    //TODO change lines[0].low to value now
+    if (userPrice < lastOldKline!.low) {
+      return `Value of your asset growed: ${userPrice - klines[0].low}`;
+    } else {
+      return `If bot didn't sell earn/loss in today will be: ${userPrice - klines[0].low}`;
+    }
   }
 }
