@@ -1,6 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import 'dotenv/config';
 import { MainClient } from 'binance';
+import { Trade } from 'database/schemas/trade.interface';
+import { Model } from 'mongoose';
 
 const client = new MainClient({
   api_key: process.env.BINANCE_API_KEY,
@@ -10,6 +12,11 @@ const client = new MainClient({
 
 @Injectable()
 export class AppService {
+  constructor(
+    @Inject('TRADE_MODEL')
+    private tradesModel: Model<Trade>,
+  ) {}
+
   getHello(): string {
     return 'Hello World!' + process.env.DUMMYENV;
   }
@@ -31,7 +38,7 @@ export class AppService {
     return trades;
   }
 
-  // async findAll(): Promise<Trades[]> {
-  //   return this.catModel.find().exec();
-  // }
+  async findAll(): Promise<Trade[]> {
+    return this.tradesModel.find().exec();
+  }
 }

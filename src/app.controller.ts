@@ -14,4 +14,9 @@ export class AppController {
   lastTrades() {
     return this.appService.getLastTrades();
   }
+
+  @Get('/trades/db')
+  getTradesFromDb() {
+    return this.appService.findAll();
+  }
 }
